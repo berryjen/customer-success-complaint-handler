@@ -20,9 +20,8 @@ async def execute_action(complaint_id: int, classification: ClassificationResult
         complaint.category = classification.category
         complaint.summary = classification.summary
         complaint.sentiment_score = classification.sentiment_score
-        complaint.suggested_action = classification.suggested_action
         complaint.status = ComplaintStatus.PROCESSING
-
+        
         # ── Rule Engine ──────────────────────────────────────────
 
         if classification.severity == "critical":

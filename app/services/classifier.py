@@ -1,4 +1,3 @@
-# app/services/classifier.py
 import openai
 from pydantic import BaseModel
 
@@ -7,7 +6,6 @@ class ClassificationResult(BaseModel):
     category: str
     summary: str
     sentiment_score: int
-    suggested_action: str  # "auto_reply", "escalate", "review"
 
 async def classify_complaint(text: str) -> ClassificationResult:
     prompt = f"""
@@ -20,11 +18,9 @@ async def classify_complaint(text: str) -> ClassificationResult:
     - category: one of [billing, technical, account, feature_request, other]
     - summary: max 20 words
     - sentiment_score: 1-10 (10=very angry)
-    - suggested_action: one of [auto_reply, escalate, review]
     """
     
     response = await openai.chat.completions.create(
-        model="glm-5.3",
         messages=[{"role": "user", "content": prompt}],
         response_format={"type": "json_object"}
     )
