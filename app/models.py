@@ -1,5 +1,6 @@
 from app.database import Base
 from datetime import datetime
+from enum import Enum
 
 class Severity(PyEnum):
     LOW = "low"
@@ -12,6 +13,7 @@ class ComplaintStatus(PyEnum):
     PROCESSING = "processing"
     RESOLVED = "resolved"
     ESCALATED = "escalated"
+    FAILED = "failed"
 
 class Complaint(Base):
     __tablename__ = "complaints"
