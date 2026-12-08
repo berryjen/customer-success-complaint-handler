@@ -5,7 +5,6 @@ from enum import Enum
 class Severity(PyEnum):
     LOW = "low"
     MEDIUM = "medium"
-    HIGH = "high"
     CRITICAL = "critical"
 
 class ComplaintStatus(PyEnum):
